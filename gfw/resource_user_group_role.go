@@ -17,6 +17,9 @@ func resourceUserGroupRole() *schema.Resource {
 		ReadContext:   resourceUserGroupRoleRead,
 		UpdateContext: resourceUserGroupRoleUpdate,
 		DeleteContext: resourceUserGroupRoleDelete,
+		Importer: &schema.ResourceImporter{
+			StateContext: schema.ImportStatePassthroughContext,
+		},
 		Schema: map[string]*schema.Schema{
 			"user_group": &schema.Schema{
 				Type:     schema.TypeInt,
