@@ -16,6 +16,9 @@ func resourcePermission() *schema.Resource {
 		ReadContext:   resourcePermissionRead,
 		UpdateContext: resourcePermissionUpdate,
 		DeleteContext: resourcePermissionDelete,
+		Importer: &schema.ResourceImporter{
+			StateContext: schema.ImportStatePassthroughContext,
+		},
 		Schema: map[string]*schema.Schema{
 			"name": &schema.Schema{
 				Type:     schema.TypeString,

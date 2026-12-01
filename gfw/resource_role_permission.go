@@ -17,6 +17,9 @@ func resourceRolePermissions() *schema.Resource {
 		ReadContext:   resourceRolePermissionsRead,
 		UpdateContext: resourceRolePermissionsUpdate,
 		DeleteContext: resourceRolePermissionsDelete,
+		Importer: &schema.ResourceImporter{
+			StateContext: schema.ImportStatePassthroughContext,
+		},
 		Schema: map[string]*schema.Schema{
 			"role": &schema.Schema{
 				Type:     schema.TypeInt,
